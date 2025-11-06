@@ -1,26 +1,51 @@
+<style>
+  .container { max-width: 720px; margin: 32px auto; padding: 0 16px; }
+  .card { border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+  .card-header { padding: 16px 20px; background:#f8fafc; border-bottom: 1px solid #e5e7eb; }
+  .card-title { margin:0; font-size: 20px; font-weight: 600; color:#0f172a; }
+  .card-body { padding: 20px; }
+  .form-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .col-md-6 { grid-column: span 6; }
+  label { display:block; font-weight:600; margin-bottom:6px; color:#0f172a; }
+  .form-control { width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; font-size:14px; }
+  .form-control:focus { outline: none; border-color:#2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+  .btn { display:inline-block; border:1px solid transparent; padding:10px 14px; border-radius:8px; font-weight:600; cursor:pointer; }
+  .btn-primary { background:#2563eb; color:#fff; }
+  .btn-primary:hover { background:#1d4ed8; }
+  .actions { margin-top: 16px; display:flex; gap:12px; }
+</style>
+
 <div class="container">
-  <div class="row">
-    <form action="/put-crud" method="post">
-      <input type="text" class="form-control" id="id" name="id" value="<%=data._id%>">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Update user</h2>
+    </div>
+    <div class="card-body">
+      <form action="/put-crud" method="post" novalidate>
+        <input type="hidden" id="id" name="id" value="<%=data._id%>">
 
-      <div class="form-row">
-        <div class="form-group col-md-6">
-          <label for="firstName">First Name</label>
-          <input type="text" class="form-control" id="firstName" name="firstName" value="<%=data.firstName%>">
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="firstName">First Name</label>
+            <input type="text" class="form-control" id="firstName" name="firstName" value="<%=data.firstName%>" required>
+          </div>
+          <div class="form-group col-md-6">
+            <label for="lastName">Last Name</label>
+            <input type="text" class="form-control" id="lastName" name="lastName" value="<%=data.lastName%>" required>
+          </div>
         </div>
-        <div class="form-group col-md-6">
-          <label for="lastName">Last Name</label>
-          <input type="text" class="form-control" id="lastName" name="lastName" value="<%=data.lastName%>">
+
+        <div class="form-group">
+          <label for="address">Address</label>
+          <input type="text" class="form-control" id="address" name="address" placeholder="1234 Main St" value="<%=data.address%>">
         </div>
-      </div>
 
-      <div class="form-group">
-        <label for="address">Address</label>
-        <input type="text" class="form-control" id="address" name="address" placeholder="1234 Main St" value="<%=data.address%>">
-      </div>
-
-      <button type="submit" class="btn btn-primary">Update</button>
-    </form>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Update</button>
+          <a href="/get-crud" class="btn" style="border-color:#cbd5e1; color:#0f172a;">Back to list</a>
+        </div>
+      </form>
+    </div>
   </div>
 </div>
 

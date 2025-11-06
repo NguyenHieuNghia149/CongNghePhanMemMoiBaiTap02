@@ -1,6 +1,22 @@
-<div>
-  <h1>Homepage</h1>
-  <pre><%= data %></pre>
+<style>
+  .container { max-width: 960px; margin: 32px auto; padding: 0 16px; }
+  .hero { padding: 20px; border:1px solid #e5e7eb; border-radius:10px; background:#f8fafc; }
+  h1 { margin:0 0 8px; font-size: 28px; color:#0f172a; }
+  .muted { color:#64748b; margin:0 0 16px; }
+  pre { background:#0f172a; color:#e5e7eb; padding:12px; border-radius:8px; overflow:auto; }
+  a.btn { display:inline-block; border:1px solid #2563eb; background:#2563eb; color:#fff; padding:10px 14px; border-radius:8px; font-weight:600; text-decoration:none; }
+  a.btn:hover { background:#1d4ed8; border-color:#1d4ed8; }
+</style>
+
+<div class="container">
+  <div class="hero">
+    <h1>Homepage</h1>
+    <p class="muted">Welcome. Use the button below to manage users.</p>
+    <a class="btn" href="/get-crud">Go to Users</a>
+  </div>
+  <div style="margin-top:16px;">
+    <pre><%= data %></pre>
+  </div>
 </div>
 
 
