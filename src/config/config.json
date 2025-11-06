@@ -1,0 +1,23 @@
+{
+  "development": {
+    "uri": "mongodb://127.0.0.1:27017/node_fullstack",
+    "options": {
+      "useNewUrlParser": true,
+      "useUnifiedTopology": true
+    }
+  },
+  "test": {
+    "uri": "mongodb://127.0.0.1:27017/database_test",
+    "options": {
+      "useNewUrlParser": true,
+      "useUnifiedTopology": true
+    }
+  },
+  "production": {
+    "uri": "mongodb://127.0.0.1:27017/database_production",
+    "options": {
+      "useNewUrlParser": true,
+      "useUnifiedTopology": true
+    }
+  }
+}
